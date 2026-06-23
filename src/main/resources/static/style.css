@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap' );
+
+:root {
+    --primary-blue: #007bff;
+    --dark-black: #1a1a1b;
+    --gray-text: #65676b;
+    --light-bg: #f4f7f9;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Inter', sans-serif;
+}
+
+.login-container {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+.login-side-image {
+    flex: 1.2;
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)),
+    url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop' ) center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    padding: 40px;
+}
+
+.side-text h1 {
+    font-weight: 800;
+    font-size: 3rem;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.login-side-form {
+    flex: 1;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 380px;
+}
+
+.login-box h2 {
+    font-weight: 800;
+    color: var(--dark-black);
+    margin-bottom: 8px;
+}
+
+.login-box p {
+    color: var(--gray-text);
+    margin-bottom: 32px;
+}
+
+.form-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--dark-black);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.form-control {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background-color: #fafafa;
+    margin-bottom: 20px;
+}
+
+.form-control:focus {
+    box-shadow: none;
+    border-color: var(--primary-blue);
+    background-color: white;
+}
+
+.btn-entrar {
+    background-color: var(--dark-black);
+    color: white;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    border: none;
+    width: 100%;
+    transition: 0.2s;
+}
+
+.btn-entrar:hover {
+    background-color: #333;
+}
+
+@media (max-width: 992px) {
+    .login-side-image { display: none; }
+}
+
+body {
+    background-color: #f8f9fa;
+    background-image: radial-gradient(#dee2e6 0.5px, transparent 0.5px);
+    background-size: 20px 20px;
+    min-height: 100vh;
+}
+
+.login-wrapper, .login-container {
+    background-image: none !important;
+    background-color: white !important;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    background: white;
+}
+
+body:not(.login-page) {
+    background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)),
+    url('./assets/plano_de_fundo.png') fixed center/cover no-repeat;
+    min-height: 100vh;
+}
+
+.card, .table-responsive {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    border: 1px solid rgba(0,0,0,0.05);
+    padding: 15px;
+}
+
+.card, .table {
+    background-color: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(0,0,0,0.05);
+}

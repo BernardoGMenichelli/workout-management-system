@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercícios - Academia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <script>
+        if (!localStorage.getItem("authHeader")) {
+            window.location.replace("login.html");
+        }
+    </script>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="../dashboard/dashboard.html">💪 Academia</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/dashboard/dashboard.html">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="/user/users.html">Usuários</a></li>
+                <li class="nav-item"><a class="nav-link" href="/workout/exercises.html">Exercícios</a></li>
+                <li class="nav-item"><a class="nav-link" href="/workout/workouts.html">Treinos</a></li>
+                <li class="nav-item"><a class="nav-link" href="/workout/workout-exercises.html">Associações</a></li>
+                <li class="nav-item"><a class="nav-link text-danger fw-bold" href="#" onclick="logout()">Sair</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between mb-3">
+        <h2>🏋️ Exercícios</h2>
+        <button class="btn btn-primary" onclick="abrirModalCadastro()">+ Novo Exercício</button>
+    </div>
+    <div id="msg" class="alert d-none"></div>
+    <table class="table table-striped">
+        <thead class="table-dark"><tr><th>Nome</th><th>Grupo Muscular</th><th>Descrição</th><th>Ações</th></tr></thead>
+        <tbody id="lista"></tbody>
+    </table>
+</div>
+
+<div class="modal fade" id="exerciseModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header"><h5>Exercício</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body">
+                <input type="hidden" id="exerciseId">
+                <div class="mb-2"><label>Nome</label><input id="name" class="form-control"></div>
+                <div class="mb-2">
+                    <label>Grupo Muscular</label>
+                    <select id="muscleGroup" class="form-select">
+                        <option value="">Selecione</option>
+                        <option value="CHEST">Peito</option>
+                        <option value="UPPER_BACK">Costas Superiores</option>
+                        <option value="MID_BACK">Costas Médias</option>
+                        <option value="SHOULDERS">Ombros</option>
+                        <option value="BICEPS">Bíceps</option>
+                        <option value="TRICEPS">Tríceps</option>
+                        <option value="LOWER_BACK">Lombar</option>
+                        <option value="CORE">Abdômen/Core</option>
+                        <option value="GLUTES">Glúteos</option>
+                        <option value="QUADRICEPS">Quadríceps</option>
+                        <option value="HAMSTRINGS">Posteriores</option>
+                        <option value="CALVES">Panturrilhas</option>
+                    </select>
+                </div>
+                <div class="mb-2"><label>Descrição</label><textarea id="description" class="form-control"></textarea></div>
+            </div>
+            <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-primary" onclick="salvar()">Salvar</button></div>
+        </div>
+    </div>
+</div>
+
+<script src="../common.js"></script>
+<script src="exercises.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
